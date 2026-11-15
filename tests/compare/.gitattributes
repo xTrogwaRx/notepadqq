@@ -1,0 +1,2 @@
+# Comparison fixtures intentionally preserve trailing spaces as input data.
+*.txt -whitespace

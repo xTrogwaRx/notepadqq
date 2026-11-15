@@ -169,6 +169,10 @@ public:
     Q_INVOKABLE QtPromise::QPromise<void> setValue(const QString& value);
     Q_INVOKABLE QString value();
 
+    // Non-blocking bridge for comparison: never wait for an unready WebEngine page.
+    void compareSnapshot(std::function<void(QVariantMap)> callback);
+    void compareCommand(const QString& command, const QVariant& data);
+
     /**
      * @brief Set custom indentation settings which may be different
      *        from the default tab settings associated with the current

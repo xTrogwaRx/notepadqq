@@ -1,4 +1,5 @@
 #include "include/mainwindow.h"
+#include "Compare/comparecontroller.h"
 
 #include "include/EditorNS/bannerfilechanged.h"
 #include "include/EditorNS/bannerfileremoved.h"
@@ -124,6 +125,7 @@ MainWindow::MainWindow(const QString& workingDirectory, const QStringList& argum
     setAcceptDrops(true);
 
     generateRunMenu();
+    new Compare::Controller(this, m_topEditorContainer);
 
     // Initialize at least one editor here so things like restoring "zoom"
     // work properly

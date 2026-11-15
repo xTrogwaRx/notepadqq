@@ -4,6 +4,9 @@
 #include "include/nqqsettings.h"
 
 #include <QDir>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QWebEnginePage>
 #include <QEventLoop>
 #include <QMessageBox>
 #include <QRegExp>
@@ -121,7 +124,7 @@ void Editor::waitAsyncLoad()
 
 void Editor::on_proxyMessageReceived(QString msg, QVariant data)
 {
-    QTimer::singleShot(0, [msg, data, this] {
+    QTimer::singleShot(0, this, [msg, data, this] {
         emit messageReceived(msg, data);
 
         if (msg.startsWith("[ASYNC_REPLY]")) {
@@ -145,7 +148,7 @@ void Editor::on_proxyMessageReceived(QString msg, QVariant data)
                     this->asyncReplies.erase(it);
 
                     if (r.callback != nullptr) {
-                        QTimer::singleShot(0, [r, data] { r.callback(data); });
+                        QTimer::singleShot(0, this, [r, data] { r.callback(data); });
                     }
 
                     emit asyncReplyReceived(r.id, r.message, data);
@@ -343,6 +346,22 @@ QtPromise::QPromise<void> Editor::setValue(const QString& value)
 
 QString Editor::value()
 { return asyncSendMessageWithResult("C_FUN_GET_VALUE").get().toString(); }
+
+void Editor::compareSnapshot(std::function<void(QVariantMap)> callback)
+{
+    m_webView->page()->runJavaScript(
+        "(function(){return typeof editor !== 'undefined' && editor && window.NqqCompare"
+        " ? {ready:true,readOnly:!!editor.getOption('readOnly'),text:editor.getValue('\\n')} : {ready:false};})()",
+        [callback](const QVariant& result) { callback(result.toMap()); });
+}
+
+void Editor::compareCommand(const QString& command, const QVariant& data)
+{
+    const auto args = QString::fromUtf8(QJsonDocument(QJsonArray{
+        command, QJsonValue::fromVariant(data)}).toJson(QJsonDocument::Compact));
+    m_webView->page()->runJavaScript(
+        "window.NqqCompare && window.NqqCompare.command.apply(null," + args + ")");
+}
 
 bool Editor::fileOnDiskChanged() const
 { return m_fileOnDiskChanged; }

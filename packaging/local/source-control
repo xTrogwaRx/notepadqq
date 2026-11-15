@@ -1,0 +1,8 @@
+Source: notepadqq
+Section: editors
+Priority: optional
+Maintainer: Local Build <local@localhost>
+
+Package: notepadqq
+Architecture: any
+Description: Notepadqq with built-in comparison

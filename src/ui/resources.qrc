@@ -1,5 +1,12 @@
 <RCC>
     <qresource prefix="icons/notepadqq">
+        <file alias="scalable/compare-first.svg">icons/notepadqq/scalable/compare-first.svg</file>
+        <file alias="scalable/compare-previous.svg">icons/notepadqq/scalable/compare-previous.svg</file>
+        <file alias="scalable/compare-next.svg">icons/notepadqq/scalable/compare-next.svg</file>
+        <file alias="scalable/compare-last.svg">icons/notepadqq/scalable/compare-last.svg</file>
+
+        <file alias="scalable/compare-copy-right.svg">icons/notepadqq/scalable/compare-copy-right.svg</file>
+        <file alias="scalable/compare-copy-left.svg">icons/notepadqq/scalable/compare-copy-left.svg</file>
 		<file alias="index.theme">icons/notepadqq/index.theme</file>
 
 		<file alias="scalable/document-close.svg">icons/notepadqq/scalable/document-close.svg</file>

@@ -84,6 +84,12 @@
 
 class NqqSettings {
 public:
+    BEGIN_CATEGORY(Comparison)
+    NQQ_SETTING(IgnoreWhitespace, bool, false)
+    NQQ_SETTING(IgnoreCase, bool, false)
+    NQQ_SETTING(IgnoreEmptyLines, bool, false)
+    END_CATEGORY(Comparison)
+
     BEGIN_GENERAL_CATEGORY(General)
     NQQ_SETTING(Localization, QString, "")
     NQQ_SETTING(WarnForDifferentIndentation, bool, true)

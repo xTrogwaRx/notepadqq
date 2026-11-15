@@ -2366,4 +2366,223 @@ Do you want to save it anyway?</source>
         <translation>No se han encontrado resultados</translation>
     </message>
 </context>
+<context>
+    <name>Compare::Controller</name>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="28" />
+        <source>&amp;Tools</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="31" />
+        <source>Compare...</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="35" />
+        <source>First Difference</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="38" />
+        <source>Previous Difference</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="41" />
+        <source>Next Difference</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="44" />
+        <source>Last Difference</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="48" />
+        <source>Copy Difference Left to Right</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="51" />
+        <source>Copy Difference Right to Left</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="55" />
+        <source>Recompare</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="57" />
+        <source>Clear Comparison</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="59" />
+        <location filename="../ui/Compare/comparecontroller.cpp" line="158" />
+        <source>Compare</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="95" />
+        <location filename="../ui/Compare/comparecontroller.cpp" line="431" />
+        <source>Editor is not ready. Try Recompare.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="158" />
+        <source>Open at least two documents to compare.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="162" />
+        <source>Compare Open Documents</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="166" />
+        <source>Compare the current text, including unsaved changes.
+Left: original document. Right: changed document.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="185" />
+        <source>Left document:</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="186" />
+        <source>Right document:</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="189" />
+        <source>Ignore spaces and tabs</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="190" />
+        <source>Ignore letter case</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="191" />
+        <source>Ignore empty lines</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="198" />
+        <source>Also ignore lines containing only whitespace.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="305" />
+        <source>Comparing…</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="358" />
+        <source>Added line</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="358" />
+        <source>Removed line</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="359" />
+        <source>Changed line</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="359" />
+        <source>Difference in the other document</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="360" />
+        <source>No differences with ignore options</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="360" />
+        <source>Documents match</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="360" />
+        <source>Difference %1 of %2</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="361" />
+        <source>Difference overview. Use arrows or Home and End to navigate.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="391" />
+        <source>spaces and tabs</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="392" />
+        <source>letter case</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="393" />
+        <source>empty lines</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="394" />
+        <source>Ignoring: %1</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="396" />
+        <source>Compare: documents match</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="396" />
+        <source>Compare: no differences with ignore options</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="405" />
+        <source>Difference %1/%2  |  +%3 added, −%4 removed, ≠%5 changed</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="456" />
+        <location filename="../ui/Compare/comparecontroller.cpp" line="552" />
+        <source>The destination document is read-only.</source>
+        <translation type="unfinished" />
+    </message>
+</context>
+
+
+<context>
+    <name>Compare::Engine</name>
+    <message>
+        <location filename="../ui/Compare/compareengine.cpp" line="191" />
+        <source>This comparison exceeds the current limit of 16 million characters.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/compareengine.cpp" line="198" />
+        <source>This comparison exceeds the current limit of 100,000 lines per document.</source>
+        <translation type="unfinished" />
+    </message>
+    <message>
+        <location filename="../ui/Compare/compareengine.cpp" line="321" />
+        <source>The comparison took too long. Try smaller documents.</source>
+        <translation type="unfinished" />
+    </message>
+</context>
+
+
 </TS>

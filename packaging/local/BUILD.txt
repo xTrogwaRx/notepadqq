@@ -1,0 +1,101 @@
+Local Compare build for Ubuntu 24.04 / Linux Mint 22 (amd64).
+Base: Notepadqq v2.1.1, bfc5ab737821cd128dce13c018afddddece651fc.
+Portable diff headers: ComparePlus 6611373c37a13adc096ae7c4bf1aa0e856e123ed.
+
+Install build prerequisites:
+sudo apt install build-essential cmake ninja-build pkg-config qt6-base-dev qt6-5compat-dev qt6-tools-dev qt6-tools-dev-tools qt6-svg-dev qt6-webchannel-dev qt6-webengine-dev qt6-websockets-dev libuchardet-dev dpkg-dev
+
+From this source directory:
+bash packaging/local/build-deb.sh
+
+The script builds the application, runs the tests and produces a .deb in dist/.
+It does not install the resulting package or change the current user profile.
+
+Compare (local9):
+Tools > Compare selects two open buffers and displays them side by side.
+Ctrl+Alt+C opens the picker. Alt+Up / Alt+Down navigate differences.
+Ctrl+Alt+Home / Ctrl+Alt+End jump to the first / last difference.
+Select a difference using navigation, the overview, or its gutter symbol.
+Tools > Copy Difference Left to Right / Right to Left transfers only that
+physical difference. Shortcuts: Alt+Shift+Right / Alt+Shift+Left. For a gap this
+inserts or deletes the corresponding physical line; for a change it replaces it.
+Each transfer is a separate Undo step, preserves prior history, and triggers
+recomparison. Read-only destinations and stale document snapshots are rejected.
+Navigation uses consistent vertical arrows with end bars for first/last;
+transfer uses two-pane icons with thicker dark-red horizontal arrows. The old Ctrl+Alt+Left/Right transfer shortcuts are no longer registered.
+Changed lines use the ≠ symbol in gutters and statistics.
+
+All comparison UI text, including WebEngine labels and engine errors, is extracted
+through Qt translation contexts Compare::Controller and Compare::Engine in
+src/translations/notepadqq_*.ts. Russian is translated; other catalogs contain
+unfinished entries for translators and fall back to English. Rebuild .qm resources
+with the normal CMake build and restart after changing the application language.
+
+The overview rail in either pane shows changes and the viewport. Click a marker
+or focus the rail and use arrows, Home or End to navigate.
+
+Visual CodeMirror widgets align added/deleted blocks and compensate for unequal
+wrapped line heights. Layout is remeasured on pane/window resize, wrapping changes,
+font refresh and zoom. Cumulative rounding compensation prevents spacer drift.
+Decorations never insert file lines or change dirty/undo state, encoding or EOL.
+Character differences are computed on Unicode code points and mapped back to
+UTF-16 editor positions. Very long/complex lines use a bounded coarse fallback.
+
+Physical lines are separate differences, including adjacent modified records.
+Blank rows are matched independently and never paired as changes to nonblank rows.
+CRLF and LF are normalized; a literal <NEWLINE> marker remains ordinary text.
+Within replaced blocks, nonblank rows are paired in order. For unequal counts,
+bounded content matching locates surplus records; wholly unrelated translations
+with extra nonblank records may require a positional fallback. Optional matching
+has a separate two-second budget. Consecutive gaps share a visual widget while
+remaining independently selectable and navigable.
+
+Switching to unrelated tabs suspends the comparison toolbar, decorations and
+navigation/transfer commands. Returning to both original tabs restores them and
+the selected difference. Reordering tabs within a pane preserves the comparison.
+Moving a compared document into the same pane as its partner ends the comparison;
+this also applies when Move to Other View removes the empty source pane.
+Checks run after tab-transfer signals settle to avoid reacting to reparenting.
+
+One active pair per window. Moved-line detection, ignore options, selected areas,
+Git/SVN, patches and multiple simultaneous comparison pairs remain future work.
+Comparison operates on decoded text with normalized line endings.
+Limits: 100,000 lines/document, 16 million UTF-16 units combined, 15 seconds of
+background line calculation. Optional character work has a separate time budget.
+
+Tests:
+compare-tests covers line boundaries, repeated lines, Unicode, multiple character
+ranges, surrogate boundaries, leading/trailing visual gaps, 400 randomized
+unchanged-region/alignment/inline invariants, cancellation and size limits.
+ui-tests is upstream's smoke test. The interactive integration suite also checks
+actual CodeMirror geometry with line wrapping, unequal panes, window resize,
+independent pane zoom, first/last navigation, overview clicks, Undo and cleanup.
+
+Optional interactive integration suite (isolated profile, virtual display):
+Prerequisites: Node.js 22+ (built-in WebSocket/fetch), Xvfb, xdotool, x11-utils,
+Python 3 with Pillow, and a Mesa software OpenGL driver.
+After building, from the source root:
+bash tests/compare/run-integration.sh
+NQQ_COMPARE_BINARY can select a staged/installed executable. The suite writes
+fixtures, profile data, screenshots and logs under build/compare-integration-*.
+NQQ_QA_LOCALE=ru runs the localized dialog/WebEngine/transfer smoke check.
+Its WebEngine debugging server is local-only and is not enabled by the product.
+
+Tab lifecycle integration (fresh isolated profile):
+NQQ_QA_SCRIPT=tests/compare/verify-tabs.cjs bash tests/compare/run-integration.sh
+
+Ignore options (all off by default):
+The Compare Open Documents dialog supports ignoring all whitespace within lines,
+Unicode letter case and empty/whitespace-only physical lines. Accepted flags are
+saved in the normal Notepadqq INI under [Comparison]: IgnoreWhitespace,
+IgnoreCase and IgnoreEmptyLines. Cancel does not change the settings or active pair.
+The current pair captures its options; Recompare and automatic refresh reuse them.
+Canonical keys only affect comparison. Layout and inline ranges are projected
+back to original physical lines and UTF-16 offsets. All original text stays in
+its editor, including ignored rows. Transfer copies a whole original physical row
+and never normalized text. A matching result explicitly says ignore options apply.
+Ignored trailing empty rows include a final newline; no EOL/encoding comparison
+is performed. The 100,000-line limit still applies to physical lines.
+
+Options integration, including cancel, raw transfer/Undo and a full restart:
+NQQ_QA_SCRIPT=tests/compare/verify-options.cjs bash tests/compare/run-integration.sh
