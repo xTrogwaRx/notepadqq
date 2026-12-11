@@ -20,6 +20,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 find_package(Qt6 6.4 REQUIRED COMPONENTS
     Core
     Core5Compat
+    Concurrent
     DBus
     Gui
     LinguistTools
@@ -44,6 +45,8 @@ set(NQQ_SUPPORT_DIR "${NQQ_ROOT_DIR}/support_files")
 set(NQQ_STAGED_APPDATA_DIR "${CMAKE_CURRENT_BINARY_DIR}/appdata")
 
 set(NQQ_APP_SOURCES
+    src/ui/Compare/comparecontroller.cpp
+    src/ui/Compare/compareengine.cpp
     src/ui/main.cpp
     src/ui/mainwindow.cpp
     src/ui/documentcontroller.cpp
@@ -103,6 +106,8 @@ set(NQQ_APP_SOURCES
 )
 
 set(NQQ_APP_HEADERS
+    src/ui/Compare/comparecontroller.h
+    src/ui/Compare/compareengine.h
     src/ui/include/mainwindow.h
     src/ui/include/documentcontroller.h
     src/ui/include/editoruicontroller.h
@@ -259,6 +264,7 @@ target_compile_options(${NQQ_TARGET_NAME} PRIVATE
 target_link_libraries(${NQQ_TARGET_NAME} PRIVATE
     Qt6::Core
     Qt6::Core5Compat
+    Qt6::Concurrent
     Qt6::DBus
     Qt6::Gui
     Qt6::Network
@@ -329,6 +335,10 @@ endif()
 
 if(NQQ_BUILD_TESTS)
     enable_testing()
+    add_executable(compare-tests src/ui-tests/tst_compare.cpp src/ui/Compare/compareengine.cpp)
+    target_include_directories(compare-tests PRIVATE src/ui)
+    target_link_libraries(compare-tests PRIVATE Qt6::Core)
+    add_test(NAME compare-tests COMMAND compare-tests)
 
     set(NQQ_UI_TEST_SOURCES ${NQQ_APP_SOURCES})
     list(REMOVE_ITEM NQQ_UI_TEST_SOURCES src/ui/main.cpp)
@@ -354,6 +364,7 @@ if(NQQ_BUILD_TESTS)
     target_link_libraries(ui-tests PRIVATE
         Qt6::Core
         Qt6::Core5Compat
+        Qt6::Concurrent
         Qt6::DBus
         Qt6::Gui
         Qt6::Network

@@ -185,6 +185,19 @@ public:
     Q_INVOKABLE QtPromise::QPromise<void> setValue(const QString& value);
     Q_INVOKABLE QString value();
 
+    // Non-blocking bridge for comparison: never wait for an unready WebEngine page.
+    /**
+     * @brief Requests the current comparison text without blocking the UI thread.
+     * @param callback Receives readiness, LF-normalized text and the read-only flag.
+     */
+    void compareSnapshot(std::function<void(QVariantMap)> callback);
+    /**
+     * @brief Queues a comparison command through the shared editor message bridge.
+     * @param command Presentation or transfer command understood by NqqCompare.
+     * @param data Command-specific payload; text is serialized without interpolation.
+     */
+    void compareCommand(const QString& command, const QVariant& data);
+
     /**
      * @brief Set custom indentation settings which may be different
      *        from the default tab settings associated with the current

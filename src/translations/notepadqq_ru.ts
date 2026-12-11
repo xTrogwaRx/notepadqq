@@ -1823,4 +1823,224 @@ Do you want to save it anyway?</source>
         <translation>Не найдено результатов</translation>
     </message>
 </context>
+<context>
+    <name>Compare::Controller</name>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="28" />
+        <source>&amp;Tools</source>
+        <translation>&amp;Инструменты</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="31" />
+        <source>Compare...</source>
+        <translation>Сравнить…</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="35" />
+        <source>First Difference</source>
+        <translation>Первое различие</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="38" />
+        <source>Previous Difference</source>
+        <translation>Предыдущее различие</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="41" />
+        <source>Next Difference</source>
+        <translation>Следующее различие</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="44" />
+        <source>Last Difference</source>
+        <translation>Последнее различие</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="48" />
+        <source>Copy Difference Left to Right</source>
+        <translation>Перенести различие слева направо</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="51" />
+        <source>Copy Difference Right to Left</source>
+        <translation>Перенести различие справа налево</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="55" />
+        <source>Recompare</source>
+        <translation>Сравнить заново</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="57" />
+        <source>Clear Comparison</source>
+        <translation>Завершить сравнение</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="59" />
+        <location filename="../ui/Compare/comparecontroller.cpp" line="158" />
+        <source>Compare</source>
+        <translation>Сравнение</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="95" />
+        <location filename="../ui/Compare/comparecontroller.cpp" line="431" />
+        <source>Editor is not ready. Try Recompare.</source>
+        <translation>Редактор не готов. Попробуйте сравнить заново.</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="158" />
+        <source>Open at least two documents to compare.</source>
+        <translation>Для сравнения откройте хотя бы два документа.</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="162" />
+        <source>Compare Open Documents</source>
+        <translation>Сравнить открытые документы</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="166" />
+        <source>Compare the current text, including unsaved changes.
+Left: original document. Right: changed document.</source>
+        <translation>Сравнивается текущий текст, включая несохранённые изменения.
+Слева — исходный документ. Справа — изменённый.</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="185" />
+        <source>Left document:</source>
+        <translation>Документ слева:</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="186" />
+        <source>Right document:</source>
+        <translation>Документ справа:</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="189" />
+        <source>Ignore spaces and tabs</source>
+        <translation>Игнорировать пробелы и табуляцию</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="190" />
+        <source>Ignore letter case</source>
+        <translation>Игнорировать регистр</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="191" />
+        <source>Ignore empty lines</source>
+        <translation>Игнорировать пустые строки</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="198" />
+        <source>Also ignore lines containing only whitespace.</source>
+        <translation>Также игнорировать строки, содержащие только пробельные символы.</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="305" />
+        <source>Comparing…</source>
+        <translation>Сравнение…</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="358" />
+        <source>Added line</source>
+        <translation>Добавленная строка</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="358" />
+        <source>Removed line</source>
+        <translation>Удалённая строка</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="359" />
+        <source>Changed line</source>
+        <translation>Изменённая строка</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="359" />
+        <source>Difference in the other document</source>
+        <translation>Различие в другом документе</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="360" />
+        <source>No differences with ignore options</source>
+        <translation>С учётом настроек игнорирования различий нет</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="360" />
+        <source>Documents match</source>
+        <translation>Документы совпадают</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="360" />
+        <source>Difference %1 of %2</source>
+        <translation>Различие %1 из %2</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="361" />
+        <source>Difference overview. Use arrows or Home and End to navigate.</source>
+        <translation>Обзор различий. Для перехода используйте стрелки или клавиши Home и End.</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="391" />
+        <source>spaces and tabs</source>
+        <translation>пробелы и табуляция</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="392" />
+        <source>letter case</source>
+        <translation>регистр</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="393" />
+        <source>empty lines</source>
+        <translation>пустые строки</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="394" />
+        <source>Ignoring: %1</source>
+        <translation>Игнорируются: %1</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="396" />
+        <source>Compare: documents match</source>
+        <translation>Сравнение: документы совпадают</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="396" />
+        <source>Compare: no differences with ignore options</source>
+        <translation>Сравнение: с учётом настроек игнорирования различий нет</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="405" />
+        <source>Difference %1/%2  |  +%3 added, −%4 removed, ≠%5 changed</source>
+        <translation>Различие %1/%2  |  +%3 добавлено, −%4 удалено, ≠%5 изменено</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/comparecontroller.cpp" line="456" />
+        <location filename="../ui/Compare/comparecontroller.cpp" line="552" />
+        <source>The destination document is read-only.</source>
+        <translation>Документ назначения доступен только для чтения.</translation>
+    </message>
+</context>
+
+
+<context>
+    <name>Compare::Engine</name>
+    <message>
+        <location filename="../ui/Compare/compareengine.cpp" line="191" />
+        <source>This comparison exceeds the current limit of 16 million characters.</source>
+        <translation>Превышен предел сравнения: 16 миллионов символов суммарно.</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/compareengine.cpp" line="198" />
+        <source>This comparison exceeds the current limit of 100,000 lines per document.</source>
+        <translation>Превышен предел сравнения: 100 000 строк на документ.</translation>
+    </message>
+    <message>
+        <location filename="../ui/Compare/compareengine.cpp" line="321" />
+        <source>The comparison took too long. Try smaller documents.</source>
+        <translation>Сравнение заняло слишком много времени. Попробуйте документы меньшего размера.</translation>
+    </message>
+</context>
+
+
 </TS>

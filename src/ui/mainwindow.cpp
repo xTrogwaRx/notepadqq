@@ -1,5 +1,6 @@
 #include "include/mainwindow.h"
 
+#include "Compare/comparecontroller.h"
 #include "include/EditorNS/editor.h"
 #include "include/Extensions/Stubs/windowstub.h"
 #include "include/Extensions/extensionsloader.h"
@@ -55,6 +56,7 @@ MainWindow::MainWindow(const QString& workingDirectory, const QStringList& argum
     m_windowUiController = new WindowUiController(*this, *ui, m_settings, *m_advSearchDock);
     m_windowUiController->configureStaticUi();
     m_editorUiController = new EditorUiController(*this, *ui, *m_docEngine, *m_topEditorContainer, m_settings);
+    new Compare::Controller(this, m_topEditorContainer);
 
     // Printing a WebEnginePage not supported prior to 5.8
 #if QT_VERSION < QT_VERSION_CHECK(5, 8, 0)

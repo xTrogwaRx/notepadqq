@@ -1,0 +1,3 @@
+# Preserve the upstream ComparePlus headers byte for byte.
+DisableFormat: true
+SortIncludes: Never

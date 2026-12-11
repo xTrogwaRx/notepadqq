@@ -336,6 +336,16 @@ QtPromise::QPromise<void> Editor::setValue(const QString& value)
 QString Editor::value()
 { return asyncSendMessageWithResult("C_FUN_GET_VALUE").get().toString(); }
 
+void Editor::compareSnapshot(std::function<void(QVariantMap)> callback)
+{
+    asyncSendMessageWithResultP("C_FUN_COMPARE_SNAPSHOT")
+        .then([callback](QVariant result) { callback(result.toMap()); })
+        .fail([callback] { callback(QVariantMap{{"ready", false}}); });
+}
+
+void Editor::compareCommand(const QString& command, const QVariant& data)
+{ sendMessage("C_CMD_COMPARE", QVariantMap{{"command", command}, {"data", data}}); }
+
 bool Editor::fileOnDiskChanged() const
 { return m_fileOnDiskChanged; }
 
